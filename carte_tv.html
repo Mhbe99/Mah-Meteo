@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>🌍 Carte Météo - Vue Affichage</title>
+  <meta http-equiv="refresh" content="3600"> <!-- Recharge auto toutes les heures -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #f0f0f0;
+    }
+    #map {
+      width: 100%;
+      height: 100%;
+    }
+    .leaflet-popup-content-wrapper {
+      font-size: 16px;
+    }
+    .custom-camion-icon {
+      font-size: 28px;
+      text-align: center;
+    }
+    .custom-point-icon {
+      font-size: 22px;
+      text-align: center;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  
+<div class="section-title">🗺️ Carte Interactive</div>
+<div id="map" style="height: 500px; margin-top: 20px;"></div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+const camionIcon = L.divIcon({
+  className: 'custom-camion-icon',
+  html: '🚚',
+  iconSize: [32, 32],
+  iconAnchor: [16, 32],
+  popupAnchor: [0, -32]
+});
+const pointIcon = L.divIcon({
+  className: 'custom-point-icon',
+  html: '📍',
+  iconSize: [20, 20],
+  iconAnchor: [10, 20],
+  popupAnchor: [0, -20]
+});
+const map = L.map('map').setView([49.4, 2.75], 10);
+L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap'
+}).addTo(map);
+
+L.marker([49.378829, 2.750393], { icon: camionIcon }).addTo(map).bindPopup("<div style='background:#f2f2f2;padding:8px;border-radius:6px'><b>Le Meux 🏣</b><br>🌡️ Actuel : 7.9°C<br>💨 Vent : 24.1 km/h (Sud)<br>☁️<br>🕒 Maj : 20:01:28<br><br>📆 Prévisions du jour :<br>🔻 Tmin : 7.3°C / 🔺 Tmax : 11.0°C<br>☔ Pluie : 7.3 mm<br>🌞 UV max : 1.3<br>⚠️ Risques : 🌧️ Alerte pluie</div>");
+L.marker([49.4194, 2.8328], { icon: camionIcon }).addTo(map).bindPopup("<div style='background:#f2f2f2;padding:8px;border-radius:6px'><b>Clairoix 🏣</b><br>🌡️ Actuel : 8.8°C<br>💨 Vent : 21.6 km/h (Sud)<br>☁️<br>🕒 Maj : 20:01:28<br><br>📆 Prévisions du jour :<br>🔻 Tmin : 7.9°C / 🔺 Tmax : 11.8°C<br>☔ Pluie : 6.4 mm<br>🌞 UV max : 1.3<br>⚠️ Risques : 🌧️ Alerte pluie</div>");
+const points = [{"name": "Le Meux 🏣", "lat": 49.378829, "lon": 2.750393}, {"name": "Clairoix 🏣", "lat": 49.4194, "lon": 2.8328}];
+
+let index = 0;
+function loopZoom() {
+  const p = points[index];
+  map.setView([p.lat, p.lon], 12, { animate: true });
+  map.eachLayer(function (layer) {
+    if (layer.getPopup && layer.getPopup()) {
+      const popup = layer.getPopup();
+      const content = popup.getContent();
+      if (content && content.includes(p.name)) {
+        layer.openPopup();
+      } else {
+        layer.closePopup();
+      }
+    }
+  });
+  index = (index + 1) % points.length;
+  setTimeout(loopZoom, 12000); // 12s par ville
+}
+L.marker([49.0352279149, 2.3438979272], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Ézanville → Route de Domont (D370)</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.0340624935, 2.3432904068], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Route de Domont (D370) → Ézanville</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.1885282257, 2.4158294085], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Rue Corbier Thiébaut (D162) → Rue Colliau (D909)</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.098930399, 2.4155370478], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D922 — Luzarches → Route Nationale 16 Déviation (D316)</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.252238748, 2.4275452975], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D123 → Rue Hubert Grison (D92e) / Rue Jean Jaurès (D92e)</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.2496155494, 2.4296454672], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Rue Hubert Grison (D92e) / Rue Jean Jaurès (D92e) → D123</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.2570479573, 2.4437807087], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Allée des Marronniers / Rue du Parc du Château → Le Clos</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.2590354912, 2.4462671165], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Rue de Nogent → Les Laris de Vitel / Rue du Parc du Château</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([48.9869374481, 2.4468491558], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Place du 8 Mai 1945 et de la Liberté → Rue de Paris (D84) / Rue du Châtel</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.0234825506, 2.461673725], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Rue Clément et Lucien Matheron → Les Olympiades</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.0795098398, 2.503455836], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Rue des Prés / Hameau du Gué → Rue Eugène Pottier</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.0762992636, 2.5041170005], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Rue Eugène Pottier → Rue des Prés / Hameau du Gué</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([48.999606819, 2.5237373594], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Route du Noyer du Chat → Aérogare 1</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([48.9797544778, 2.5259542052], { icon: L.divIcon({{
+    className: '',
+    html: '[TRAFFIC]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Route de la Croix au Plâtre - D88 (Avenue Carole) → Chemin de Saint-Denis - D40 (Avenue Carole)</b><br>Bouchon<br>Retard : +3 min</div>");
+L.marker([49.217902424, 2.5947287266], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Chamant → Chamant</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.2183718418, 2.5949875597], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Chamant → Chamant</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.3169269506, 2.6037463133], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Rue des Joncs → D1017</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.3176578029, 2.6037087624], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D1017 → Rue des Joncs</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.0136374706, 2.6030408923], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Route Périphérique Aéroport de Paris-Roissy-Charles de Gaulle (N1104) → Contournement Est De Roissy (N1104)</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.0532630772, 2.6792867069], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Rue Louis Braille (D404) / Chemin Rural → Rue du Général de Gaulle (D401) / Rue Notre-Dame</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.1001749181, 2.7656659071], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Rue Guynemer / Rue du Savert → Grande Rue (D548)</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.105422662, 2.7791051154], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Grande Rue (D548) → Rue Guynemer / Rue du Savert</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.4816454001, 2.8740419035], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Thourotte → D15 / Rue Gustave Manin</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.4790691576, 2.8768662696], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D15 / Rue Gustave Manin → D932</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.2317748136, 2.8938138073], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D25 — Boulevard Victor Hugo (D520) / Rue des Tournelles → Rue Hippolyte Clair</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.2319129618, 2.8930010979], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D520 — Crépy-en-Valois → Avenue Pasteur</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.2312920584, 2.8945768957], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D25 — Avenue Pasteur → Boulevard Victor Hugo (D520) / Rue des Tournelles</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.2306201341, 2.8959595745], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D25 — Rue Henri Laroche → Avenue Pasteur</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.577224601, 2.9786762183], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D938 — Rue de Noyon → Avenue Jean Jaurès (D145) / Rue Saint-Jacques</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.577530374, 2.9871962552], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D938 — Avenue Jean Jaurès (D145) → Rue de Noyon</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.7372626137, 3.1808892971], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D32 — Rue de Saint-Simon (D431) → Rue des Deux Lieutenant Lecomte-Larmuzeaux / Rue de Tugny (D34)</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.7434719192, 3.1721815055], { icon: L.divIcon({{
+    className: '',
+    html: '[CLOSED]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D32 — Rue des Deux Lieutenant Lecomte-Larmuzeaux / Rue de Tugny (D34) → Rue de Saint-Simon (D431)</b><br>Route fermée<br>Retard : +0 min</div>");
+L.marker([49.1986052948, 2.4323853437], { icon: L.divIcon({{
+    className: '',
+    html: '[WORK]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Rue de la Chaussée → Rue de Creil (D162)</b><br>Travaux<br>Retard : +0 min</div>");
+L.marker([49.0140130046, 2.5431511883], { icon: L.divIcon({{
+    className: '',
+    html: '[WORK]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>Aérogare 1 → Aérogare 1</b><br>Travaux<br>Retard : +0 min</div>");
+L.marker([49.3069357094, 2.6041821722], { icon: L.divIcon({{
+    className: '',
+    html: '[WORK]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D1017 — Liancourt [N17] - D200 (D1017) → Pont-Sainte-Maxence [N17] - D120 (D1017)</b><br>Travaux<br>Retard : +0 min</div>");
+L.marker([49.0296851603, 2.6991162781], { icon: L.divIcon({{
+    className: '',
+    html: '[WORK]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D404 — Saint-Mard - D41 (D404) → Juilly - D9 (D404)</b><br>Travaux<br>Retard : +0 min</div>");
+L.marker([49.0008098353, 2.9205996876], { icon: L.divIcon({{
+    className: '',
+    html: '[WORK]',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+}}) }).addTo(map).bindPopup("<div style='font-family:sans-serif;padding:8px;'><b>D405 — Lizy-sur-Ourcq - D401 (D405) → Varreddes - Déviation de Meaux-Nord (D405)</b><br>Travaux<br>Retard : +0 min</div>");
+loopZoom();
+</script>
+</script>
+</body>
+</html>
